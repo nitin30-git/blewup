@@ -33,3 +33,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | icons/pixel/sticker.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/sticker.svg | MIT |
 | icons/pixel/thumbs-up.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/thumbs-up.svg | MIT |
 | icons/pixel/video.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/video.svg | MIT |
+| icons/pixel/gamepad.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/gamepad.svg | MIT |
+| icons/pixel/folder.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/folder.svg | MIT |
+
+The footer sky, the extruded wordmark, the window chrome, and the cursor arrows are original code shapes in the BlewUP palette. They are not copied from a game or a trademark.
