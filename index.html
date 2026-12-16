@@ -517,14 +517,118 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
   .numbers .tag{position:static;display:inline-flex;margin:0 var(--pad) 28px}
   .numbers{padding-top:28px}
 }
+/* ===== pixel accents: flat steps, hard edges, no smoothing ===== */
+.btn,.dk-btn,.burger,.menu .x,.lb .close,.lb .nav-btn,.g,.rc,.svc,.t,.reel,.dk,.car,.lp,.sectors li,.chips span,.tag,.plus,.qa .plus{
+  --step:8px;border-radius:0;
+  clip-path:polygon(
+    0 calc(var(--step)*2),var(--step) calc(var(--step)*2),var(--step) var(--step),calc(var(--step)*2) var(--step),calc(var(--step)*2) 0,
+    calc(100% - var(--step)*2) 0,calc(100% - var(--step)*2) var(--step),calc(100% - var(--step)) var(--step),calc(100% - var(--step)) calc(var(--step)*2),100% calc(var(--step)*2),
+    100% calc(100% - var(--step)*2),calc(100% - var(--step)) calc(100% - var(--step)*2),calc(100% - var(--step)) calc(100% - var(--step)),calc(100% - var(--step)*2) calc(100% - var(--step)),calc(100% - var(--step)*2) 100%,
+    calc(var(--step)*2) 100%,calc(var(--step)*2) calc(100% - var(--step)),var(--step) calc(100% - var(--step)),var(--step) calc(100% - var(--step)*2),0 calc(100% - var(--step)*2)
+  );
+}
+.btn,.dk-btn,.burger,.menu .x,.lb .close,.lb .nav-btn,.tag,.sectors li,.chips span,.plus,.qa .plus{--step:4px}
+.g,.rc,.t,.reel,.dk,.lp,.svc{box-shadow:inset 0 0 0 4px var(--ink)}
+.car,.rc.blue{box-shadow:inset 0 0 0 4px var(--cream)}
+.btn.primary,.dk-btn{box-shadow:inset 0 0 0 4px var(--ink)}
+.btn.light{box-shadow:inset 0 0 0 4px var(--brand)}
+.btn.line,.btn.ghost,.burger{box-shadow:inset 0 0 0 4px currentColor}
+.tag::before{border-radius:0;width:6px;height:6px}
+.nav::after{height:6px;opacity:1;background:repeating-linear-gradient(90deg,currentColor 0 6px,currentColor 6px,transparent 6px,transparent 12px)}
+main > section{position:relative}
+main > section:not(:last-child)::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#004AAD 0 8px,#F4ECDD 8px 16px,#FFC6A6 16px 24px,#0B2C6E 24px 32px,#B4E8C6 32px 40px,#FFC4E6 40px 48px,#CEC9FF 48px 56px,#004AAD 56px 64px);
+}
+html.px-intro .hero{transform:scale(.9);transform-origin:50% 22%}
+html.px-intro.go .hero{transition:transform .7s cubic-bezier(.16,1,.3,1);transform:none}
+#pxintro{display:none}
+html.px-intro #pxintro{
+  display:block;position:fixed;inset:0;z-index:140;width:100%;height:100%;
+  pointer-events:none;background:#004AAD;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+}
+#pxintro.fade{opacity:0;transition:opacity .5s linear}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reel-row,.wave-row{animation:none}
   body::after{animation:none}
+  #pxintro{display:none!important}
+  html.px-intro .hero{transform:none}
 }
 </style>
+<script>
+(function(){
+  try{
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(sessionStorage.getItem("blewup-pxintro")) return;
+    sessionStorage.setItem("blewup-pxintro","1");
+    document.documentElement.classList.add("px-intro");
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
+<canvas id="pxintro" width="320" height="180" aria-hidden="true"></canvas>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains("px-intro")) return;
+  var c=document.getElementById("pxintro");
+  var ctx=c.getContext("2d",{alpha:false});
+  var SCALE=5, colors=["#F4ECDD","#F4ECDD","#FFC6A6","#B4E8C6","#FFC4E6","#CEC9FF","#0B2C6E","#004AAD"];
+  var parts=[], W=0, H=0, start=0, dur=2100, spawned=0;
+  ctx.imageSmoothingEnabled=false;
+  function resize(){
+    W=Math.max(1,Math.ceil(innerWidth/SCALE));
+    H=Math.max(1,Math.ceil(innerHeight/SCALE));
+    c.width=W; c.height=H;
+    ctx.imageSmoothingEnabled=false;
+  }
+  function burst(n,speed){
+    var cx=W*0.5, cy=H*0.42;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2, sp=speed*(0.45+Math.random());
+      parts.push({
+        x:cx, y:cy,
+        vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-0.55,
+        s:3+(Math.random()*5|0),
+        col:colors[(Math.random()*colors.length)|0],
+        life:900+Math.random()*1000
+      });
+    }
+  }
+  function frame(t){
+    if(!start) start=t;
+    var e=t-start;
+    ctx.fillStyle="#004AAD";
+    ctx.fillRect(0,0,W,H);
+    if(spawned===0){ burst(80,1.7); spawned=1; }
+    if(spawned===1 && e>260){ burst(48,1.15); spawned=2; }
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      if(e>p.life) continue;
+      p.vy+=0.028;
+      p.x+=p.vx; p.y+=p.vy;
+      ctx.fillStyle=p.col;
+      ctx.fillRect(p.x|0, p.y|0, p.s, p.s);
+    }
+    if(e>1250 && !c.classList.contains("fade")){
+      c.classList.add("fade");
+      document.documentElement.classList.add("go");
+    }
+    if(e<dur) requestAnimationFrame(frame);
+    else {
+      c.remove();
+      document.documentElement.classList.remove("px-intro","go");
+      if(window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+  }
+  resize();
+  addEventListener("resize",resize);
+  requestAnimationFrame(frame);
+})();
+</script>
 <a class="skip" href="#top">Skip to content</a>
 
 <header class="nav" id="nav">
