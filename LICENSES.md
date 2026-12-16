@@ -35,5 +35,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | icons/pixel/video.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/video.svg | MIT |
 | icons/pixel/gamepad.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/gamepad.svg | MIT |
 | icons/pixel/folder.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/folder.svg | MIT |
+| icons/pixel/mail.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/mail.svg | MIT |
+| icons/pixel/calendar.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/calendar.svg | MIT |
+| icons/pixel/trophy.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/trophy.svg | MIT |
+| icons/pixel/coffee.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/coffee.svg | MIT |
+| icons/pixel/flag.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/flag.svg | MIT |
+| icons/pixel/user.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/user.svg | MIT |
 
 The footer sky, the extruded wordmark, the window chrome, and the cursor arrows are original code shapes in the BlewUP palette. They are not copied from a game or a trademark.
