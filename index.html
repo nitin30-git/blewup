@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlewUP — Creative marketing agency, Bangalore</title>
-<meta name="description" content="BlewUP is a creative marketing agency in Bangalore. Brand, content, reels, websites and marketing for brands that want to be seen, heard and remembered.">
+<meta name="description" content="BlewUP is a creative marketing agency in Bangalore. Quiet brands get scrolled past. Let's blow yours up.">
+<link rel="icon" href="media/9ba3905cc2dd.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
@@ -28,6 +29,7 @@
   --pad:clamp(20px,4.4vw,64px);
   --max:1440px;
   --ease:cubic-bezier(.22,1,.36,1);
+  --rhythm:clamp(48px,5.5vw,80px);
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,6 +39,9 @@ html.lenis,html.lenis body{height:auto}
 body{margin:0;background-color:var(--cream);background-image:radial-gradient(var(--dots) 1px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font:400 18px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video,svg{display:block;max-width:100%}
 a{color:inherit}
+.skip{position:absolute;left:12px;top:0;z-index:200;transform:translateY(-120%);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{transform:none;top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--brand-hi);outline-offset:4px;border-radius:6px}
 ::selection{background:var(--brand-hi);color:#fff}
@@ -85,14 +90,6 @@ body:not(.draft) .todo{display:none}
 .btn.ghost:hover{color:var(--night)}
 .btn.ghost:hover .ar{background:var(--night);color:var(--bone)}
 
-/* cursor */
-.cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;}
-.cursor span{font:700 13px var(--f);color:#000;opacity:0;transition:opacity .2s;white-space:nowrap}
-.cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px}
-.cursor.big span{opacity:1}
-.cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
-@media (pointer:coarse){.cursor{display:none}}
-
 /* ===== HEADER ===== */
 .nav{position:fixed;inset:0 0 auto;z-index:80;transition:transform .5s var(--ease),background .4s}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
@@ -130,7 +127,7 @@ body:not(.draft) .todo{display:none}
 @keyframes live{70%{box-shadow:0 0 0 10px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
 .hero h1{font-size:min(6.9vw,10vh,124px)}
 @media (min-width:1001px) and (max-height:800px){.hero-foot .lede{display:none}.hero-main{padding-top:88px}.eyebrow{margin-bottom:14px}}
-.hero h1 .ln{display:block}
+.hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 .w{display:inline-block}
 .hero h1 .hl{position:relative;display:inline-block;padding:0 .12em;margin:0 -.04em}
 .hero h1 .hl::before{content:"";position:absolute;inset:.1em 0 .02em;background:var(--cream);z-index:-1;transform-origin:left;transform:scaleX(var(--s,1))}
@@ -210,7 +207,8 @@ body:not(.draft) .todo{display:none}
 .strip{position:relative;z-index:2;background:var(--cream);color:var(--brand);display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.2)}
 .strip-label{flex:0 0 auto;padding:0 clamp(18px,3vw,40px);font-size:14px;font-weight:650;line-height:1.25;white-space:nowrap;border-right:1px solid rgba(0,74,173,.15);align-self:stretch;display:flex;align-items:center;gap:10px}
 .strip-label i{width:8px;height:8px;background:var(--brand);flex:0 0 auto}
-.strip-run{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip{max-width:100%}
+.strip-run{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .strip-row{display:flex;align-items:center;gap:clamp(40px,5vw,80px);width:max-content;padding:22px 0;animation:reelrun 40s linear infinite}
 .strip:hover .strip-row{animation-play-state:paused}
 .strip{--k:1}
@@ -229,27 +227,23 @@ body:not(.draft) .todo{display:none}
 .film-ph .pl{width:84px;height:84px;border-radius:50%;margin:22px auto 0;background:var(--cream);color:var(--brand);display:grid;place-items:center}
 .film-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film-title{position:absolute;z-index:2;inset:auto 0 0;padding:clamp(20px,4vw,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#fff;background:linear-gradient(transparent,rgba(0,24,74,.78))}
-.film-title h2{font-size:clamp(34px,5.6vw,96px);font-weight:850;font-stretch:115%;letter-spacing:-.05em;line-height:.9}
+.film-title .film-kicker{font-size:clamp(28px,4.4vw,72px);font-weight:850;font-stretch:115%;letter-spacing:-.05em;line-height:.9;color:#fff;margin:0}
 .film-title p{color:rgba(255,255,255,.8);margin-top:10px}
 .film-words{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);pointer-events:none;z-index:1;font-size:clamp(28px,5vw,88px);font-weight:850;font-stretch:115%;letter-spacing:-.05em}
 
 /* ===== 2. ABOUT ===== */
-.about{padding:clamp(100px,14vw,200px) 0}
-.about-grid{display:grid;grid-template-columns:minmax(260px,1fr) 1.7fr;gap:clamp(24px,5vw,80px)}
-.about-side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.about-side h2{font-size:18px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--muted)}
-.about-side h2.big{font-size:clamp(40px,5.6vw,88px);font-weight:800;font-stretch:110%;letter-spacing:-.045em;line-height:.95;color:var(--ink)}
-.statement{font-size:clamp(20px,1.9vw,28px);font-weight:500;line-height:1.45;max-width:40ch;color:var(--ink)}
-.sectors{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.sectors span{padding:9px 15px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair);font-size:15px;font-weight:600;color:var(--ink)}
-.sectors span:nth-child(3n+2){background:var(--brand);color:#fff;box-shadow:none}
-.about-sub{margin-top:clamp(24px,3vw,36px);color:var(--muted);max-width:60ch;font-size:clamp(17px,1.4vw,19px)}
-.about-sub p + p{margin-top:12px}
-.about-sub p{flex:1 1 280px}
+.about{padding:var(--rhythm) 0}
+.about-body{max-width:68ch;display:grid;gap:14px}
+.about-body p{font-size:clamp(18px,1.55vw,22px);line-height:1.5;font-weight:500}
+.about-kicker{margin:clamp(28px,3.5vw,40px) 0 14px;font-weight:650;font-size:clamp(18px,1.45vw,22px)}
+.sectors{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.sectors li{padding:9px 15px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair);font-size:15px;font-weight:600;color:var(--ink)}
+.sectors li:nth-child(3n+2){background:var(--brand);color:#fff;box-shadow:none}
+.about-close{margin-top:18px;color:var(--muted);max-width:62ch;font-size:clamp(17px,1.4vw,19px)}
 
 /* ===== 3. REELS ===== */
-.reels{padding:clamp(90px,11vw,160px) 0 clamp(70px,9vw,120px);overflow:hidden}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
+.reels{padding:var(--rhythm) 0;overflow:hidden}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,40px)}
 .sec-head .h2 .tag{font-size:14px;margin-left:14px;transform:rotate(-4deg) translateY(-1.2em)}
 .reel-row{display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;animation:reelrun 50s linear infinite;padding:20px 0}
 .reel-row.paused{animation-play-state:paused}
@@ -269,8 +263,6 @@ body:not(.draft) .todo{display:none}
 .reel .cap small{display:block;color:rgba(255,255,255,.75);font-size:13px;margin-top:3px}
 .reel .snd{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(244,236,221,.9);color:var(--brand);display:grid;place-items:center;transition:transform .4s var(--ease)}
 .reel:hover .snd{transform:scale(1.15)}
-.reel-note{margin-top:28px;color:var(--muted);font-size:15px}
-
 /* lightbox */
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
 dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
@@ -279,7 +271,7 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .lb .close{position:absolute;top:18px;right:18px;height:46px;padding:0 18px;border-radius:999px;background:var(--bone);color:var(--night);font-weight:650}
 
 /* ===== CREATIVES ===== */
-.design{padding:clamp(90px,11vw,160px) 0}
+.design{padding:var(--rhythm) 0;overflow:hidden}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .chip{height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,box-shadow .3s}
 .chip small{font-size:12px;opacity:.6;font-weight:700}
@@ -305,14 +297,14 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .cr:hover .meta,.cr:focus-visible .meta{transform:none}
 .cr .meta i{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal}
 .cr.hide{display:none}
-.design-foot{margin-top:clamp(70px,8vw,110px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.design-foot{margin-top:clamp(36px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
 .lb img{max-height:86vh;max-width:min(92vw,720px);border-radius:18px;display:block}
 .lb .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:var(--cream);color:var(--brand);display:grid;place-items:center}
 .lb .prev{left:18px}.lb .next{right:18px}
 .lb .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:600;color:#fff}
 
 /* ===== RESULTS ===== */
-.results{background:#071A43;color:#fff;--muted:rgba(255,255,255,.7);--hair:rgba(255,255,255,.16);padding:clamp(90px,11vw,160px) 0;position:relative;overflow:hidden;
+.results{background:#071A43;color:#fff;--muted:rgba(255,255,255,.7);--hair:rgba(255,255,255,.16);padding:var(--rhythm) 0;position:relative;overflow:hidden;
   background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px),radial-gradient(80% 60% at 85% 0%,rgba(0,74,173,.55),transparent 70%),radial-gradient(70% 60% at 0% 100%,rgba(232,51,107,.18),transparent 70%);background-size:20px 20px,auto,auto}
 .results .tag{background:var(--cream);color:var(--brand)}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:clamp(12px,1.4vw,20px)}
@@ -335,11 +327,11 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .rc .src::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 
 /* ===== 4. CLIENTS ===== */
-.clients{padding-top:clamp(90px,11vw,160px);overflow:hidden;position:relative;z-index:2;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0}
+.clients{padding-top:var(--rhythm);overflow:hidden;position:relative;z-index:2;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0}
 .clients .kick{display:flex;align-items:center;gap:16px;font-weight:600;font-size:17px;margin-bottom:18px}
 .clients .tag{background:var(--cream);color:var(--brand)}
 .rocket{font-size:clamp(46px,9.2vw,160px);font-weight:850;letter-spacing:-.05em;line-height:.88;font-stretch:75%}
-.wave{padding:clamp(56px,7vw,96px) 0 clamp(70px,8vw,110px)}
+.wave{padding:clamp(36px,4.5vw,64px) 0 clamp(40px,5vw,72px)}
 .wave-row{display:flex;gap:18px;width:max-content;animation:reelrun 42s linear infinite}
 .wave:hover .wave-row{animation-play-state:paused}
 .lp{flex:0 0 auto;height:clamp(88px,8vw,112px);min-width:clamp(190px,16vw,250px);padding:0 34px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;transform:translateY(var(--y)) rotate(var(--r));box-shadow:0 1px 0 rgba(14,11,28,.06),0 18px 40px -22px rgba(14,11,28,.35);transition:transform .5s var(--ease)}
@@ -351,15 +343,15 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .lp.dark{background:#fff}
 .lp.brand{background:var(--cream)}
 
-.numbers{background:var(--cream);color:var(--brand);position:relative;padding:clamp(56px,7vw,96px) 0;overflow:hidden}
-.numbers .tag{position:absolute;top:22px;right:var(--pad);background:var(--brand);color:#fff}
+.numbers{background:var(--cream);color:var(--brand);position:relative;padding:clamp(40px,5vw,72px) 0;overflow:hidden}
+.numbers .tag{position:static;display:inline-flex;margin:0 var(--pad) 18px;background:var(--brand);color:#fff}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .n{border-left:1.5px solid rgba(0,74,173,.2);padding-left:clamp(14px,1.6vw,24px)}
 .n b{display:block;font-size:clamp(54px,7.8vw,132px);font-weight:850;font-stretch:72%;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
 .n span{display:block;margin-top:10px;font-weight:600;font-size:16px}
 
 /* ===== 5. SERVICES ===== */
-.services{color:var(--ink);padding:clamp(90px,11vw,160px) 0 clamp(90px,11vw,160px);position:relative;z-index:2}
+.services{color:var(--ink);padding:var(--rhythm) 0;position:relative;z-index:2}
 .services .sec-head .lede{color:rgba(14,11,28,.62)}
 .services .tag{background:var(--brand);color:#fff}
 .stack{display:grid;gap:0}
@@ -382,7 +374,7 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .chips span{padding:9px 15px;border-radius:999px;background:rgba(14,11,28,.08);font-size:15px;font-weight:550}
 
 /* ===== 6. TESTIMONIALS ===== */
-.testi{padding:clamp(100px,12vw,180px) 0}
+.testi{padding:var(--rhythm) 0}
 .trun{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .tgrid{display:flex;gap:18px;width:max-content;animation:reelrun 70s linear infinite;padding:6px 0}
 .trun:hover .tgrid{animation-play-state:paused}
@@ -400,7 +392,7 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .who small{color:var(--muted);font-size:15px}
 
 /* ===== 7. FAQ ===== */
-.faq{padding:clamp(90px,11vw,160px) 0}
+.faq{padding:var(--rhythm) 0}
 .faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(32px,6vw,110px);align-items:start}
 .qa{border-bottom:1px solid var(--hair)}
 .qa:first-child{border-top:1px solid var(--hair)}
@@ -413,7 +405,7 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .qa .dr p{padding:0 70px clamp(22px,2.4vw,32px) 0;color:var(--muted);max-width:62ch}
 
 /* ===== 8. CONTACT ===== */
-.contact{padding:clamp(90px,11vw,160px) 0}
+.contact{padding:var(--rhythm) 0}
 .c-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,7vw,120px);align-items:start}
 .c-big{font-size:clamp(52px,8vw,136px)}
 .cinfo{margin-top:clamp(36px,5vw,64px);display:grid;gap:0}
@@ -441,15 +433,15 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.6vw,36px) 28px}
 .sent .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 
 /* ===== 9. EMAIL ===== */
-.email{padding:clamp(80px,10vw,150px) 0;margin-bottom:clamp(90px,11vw,160px);text-align:center;overflow:hidden}
+.email{padding:var(--rhythm) 0;margin-bottom:var(--rhythm);text-align:center;overflow:hidden}
 .email p{color:var(--muted);margin-bottom:18px}
 .email a{display:inline-block;text-decoration:none;font-size:clamp(30px,7.4vw,132px);font-weight:850;font-stretch:90%;letter-spacing:-.05em;line-height:1;background:linear-gradient(90deg,var(--cream),var(--cream)) 0 92%/0 .08em no-repeat;transition:background-size .7s var(--ease),color .4s;word-break:break-all}
 .email a:hover{background-size:100% .08em;color:var(--cream)}
 
 /* ===== 10. CAREERS ===== */
-.careers{padding:0 0 clamp(90px,11vw,160px)}
+.careers{padding:0 0 var(--rhythm)}
 .car{position:relative;border-radius:clamp(24px,3vw,44px);color:#fff;padding:clamp(32px,6vw,90px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end;overflow:hidden}
-.car h2{font-size:clamp(48px,8vw,140px);font-weight:850;font-stretch:118%;letter-spacing:-.05em;line-height:.88}
+.car h2{font-size:clamp(40px,5.4vw,88px);font-weight:850;font-stretch:112%;letter-spacing:-.045em;line-height:.9;max-width:11ch}
 .car p{font-size:clamp(18px,1.5vw,21px);max-width:38ch;margin-bottom:28px}
 .car .tag{background:#fff;color:var(--brand);position:absolute;top:28px;right:28px}
 .car .ring{position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);pointer-events:none}
@@ -494,7 +486,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
   .rc .proof{height:200px}
   .film{height:170vh}
   .film-title{padding:12px 14px}
-  .film-title h2{font-size:24px}
+  .film-title .film-kicker{font-size:24px}
   .film-title p{font-size:12px;margin-top:4px}
   .film-ph .mk{width:42vw;margin-bottom:6px}
   .film-ph p{font-size:11px}
@@ -533,7 +525,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -542,7 +534,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
       <li><a href="#about">About</a></li><li><a href="#design">Creatives</a></li><li><a href="#reels">Reels</a></li><li><a href="#results">Results</a></li><li><a href="#clients">Clients</a></li>
       <li><a href="#services">Services</a></li><li><a href="#faq">FAQ</a></li><li><a href="#careers">Careers</a></li>
     </ul></nav>
-    <a href="#contact" class="btn light"><span class="lbl">Book a Call</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a>
+    <a href="#contact" class="btn light"><span class="lbl">Let's Talk</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
@@ -560,24 +552,25 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
   <div class="wrap hero-main">
     <div class="hero-copy">
       <p class="eyebrow"><span class="live" aria-hidden="true"></span>BlewUP Creative Marketing Agency · Bangalore</p>
-      <h1 class="display" id="h1" aria-label="Your brand deserves to be seen, heard and remembered">
-        <span class="ln" aria-hidden="true"><span class="w">Your</span> <span class="w">brand</span> <span class="w">deserves</span></span>
-        <span class="ln" aria-hidden="true"><span class="w">to</span> <span class="w">be</span> <span class="hl"><span class="w">seen,</span></span></span>
-        <span class="ln" aria-hidden="true"><span class="w">heard</span> <span class="w">&amp;</span></span>
-        <span class="ln" aria-hidden="true"><span class="w">remembered</span></span>
+      <h1 class="display" id="h1" aria-label="Quiet brands get scrolled past. Let's blow yours up.">
+        <span class="ln" aria-hidden="true"><span class="w">Quiet</span> <span class="w">brands</span></span>
+        <span class="ln" aria-hidden="true"><span class="w">get</span> <span class="w">scrolled</span></span>
+        <span class="ln" aria-hidden="true"><span class="w">past.</span></span>
+        <span class="ln" aria-hidden="true"><span class="w">Let's</span> <span class="w">blow</span></span>
+        <span class="ln" aria-hidden="true"><span class="hl"><span class="w">yours</span> <span class="w">up.</span></span></span>
       </h1>
       <div class="hero-foot">
         <div class="ctas">
-          <a href="#contact" class="btn light"><span class="lbl">Book a Call</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a>
-          <a href="#reels" class="btn line"><span class="lbl">See our reels</span></a>
+          <a href="#contact" class="btn light"><span class="lbl">Let's Talk</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a>
+          <a href="#reels" class="btn line"><span class="lbl">Roll the Reels</span></a>
         </div>
-        <p class="lede">Strategy, shoots, reels, design and ads from one Bangalore studio.</p>
+        <p class="lede">The big idea, the shoot, the reel, the design and the ads, all from one team.</p>
       </div>
     </div>
     <div class="wall" id="wall" aria-hidden="true"><div class="col"><div class="track" id="trackA"></div></div><div class="col"><div class="track" id="trackB"></div></div></div>
   </div>
   <a class="badge" href="#contact" aria-label="Book a call">
-    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="10.2" font-weight="700" letter-spacing="2.2" fill="currentColor" font-family="Archivo,system-ui"><textPath href="#circ">BOOK A CALL • LET'S BLOW UP • </textPath></text></svg>
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="10.2" font-weight="700" letter-spacing="2.2" fill="currentColor" font-family="Archivo,system-ui"><textPath href="#circ">LET'S TALK • LET'S BLOW UP • </textPath></text></svg>
     <span class="core" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
   </a>
   <div class="strip" aria-label="Brands we've worked with">
@@ -587,14 +580,15 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 </section>
 
 <!-- 2. AD VIDEO — grows to full screen as you scroll -->
-<section class="film blue" id="film" aria-label="The BlewUP film">
+<section class="film blue" id="film" aria-labelledby="filmH">
+  <h2 id="filmH" class="sr-only">Seen. Heard. Stuck in their heads.</h2>
   <div class="film-pin">
     <div class="film-words" aria-hidden="true"><span id="fwL">Seen.</span><span id="fwR">Heard.</span></div>
-    <div class="film-frame" id="filmFrame" data-cursor="Watch">
-      <div class="film-ph" id="filmPh"><div><span class="mk" style="--m:url(media/9ba3905cc2dd.png)"></span><p>Showreel · 16:9 <span class="todo">landscape video to add</span></p><div class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></div></div></div>
+    <div class="film-frame" id="filmFrame">
+      <div class="film-ph" id="filmPh"><div><span class="mk" style="--m:url(media/9ba3905cc2dd.png)"></span><p>Seen. Heard. Stuck in their heads.</p><div class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></div></div></div>
       <div class="film-title">
-        <div><h2>Remembered.</h2><p>The BlewUP showreel</p></div>
-        <button class="btn light" id="watchBtn"><span class="lbl">Watch with sound</span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span></button>
+        <div><p class="film-kicker">Stuck in their heads.</p><p>Less talk, more play.</p></div>
+        <button class="btn light" id="watchBtn"><span class="lbl">Sound On</span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span></button>
       </div>
     </div>
   </div>
@@ -602,13 +596,14 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 
 <!-- 2. ABOUT -->
 <section class="about" id="about" aria-labelledby="aboutH">
-  <div class="wrap about-grid">
-    <div class="about-side"><h2 id="aboutH" class="big">About Us</h2><span class="tag">Hello</span></div>
-    <div>
-      <p class="statement" id="statement"></p>
-      <div class="sectors" id="sectors" aria-label="Sectors we work with"></div>
-      <div class="about-sub" id="aboutSub"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="aboutH">Hi, we make brands<br> hard to ignore.<span class="tag">About</span></h2>
     </div>
+    <div class="about-body" id="aboutBody"></div>
+    <p class="about-kicker" id="sectorsIntro"></p>
+    <ul class="sectors" id="sectors" aria-label="Industries we work with"></ul>
+    <p class="about-close" id="aboutClose"></p>
   </div>
 </section>
 
@@ -616,8 +611,8 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <section class="design" id="design" aria-labelledby="designH">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2" id="designH">Designs that<br>do the selling<span class="tag">Creatives</span></h2>
-      <p class="lede">Campaign posts, launch creatives and product stories from our studio. Swipe through the deck, tap the front card to see it up close.</p>
+      <h2 class="h2" id="designH">Pretty is nice.<br> Pretty that sells is better.<span class="tag">Creatives</span></h2>
+      <p class="lede">Campaigns, launches and product stories, fresh off our desks. Swipe the deck and tap a card to get nose-close.</p>
     </div>
     <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Creatives"></div>
     <div class="deck-ui">
@@ -625,26 +620,25 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
       <span class="dk-count" id="dkCount" aria-live="polite"></span>
       <button class="dk-btn" id="dkNext" aria-label="Next creative"><svg width="18" height="18" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
     </div>
-    <div class="design-foot"><p>Want creatives like these for your brand?</p><a href="#contact" class="btn primary"><span class="lbl">Start a project</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a></div>
+    <div class="design-foot"><p>Picturing your brand in here?</p><a href="#contact" class="btn primary"><span class="lbl">Let's Make It</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a></div>
   </div>
 </section>
 
 <!-- 3. REELS -->
 <section class="reels hair" id="reels" aria-labelledby="reelsH">
   <div class="wrap sec-head">
-    <h2 class="h2" id="reelsH">Reels that<br>stop thumbs<span class="tag alt">Now playing</span></h2>
-    <p class="lede">A rolling cut of reels we've scripted, shot and edited. Tap any one to watch it with sound.</p>
+    <h2 class="h2" id="reelsH">Thumbs, stop<br> right there.<span class="tag alt">Reels</span></h2>
+    <p class="lede">Scripted, shot and cut by us. Tap one, sound on, and try watching just one.</p>
   </div>
   <div class="reel-row" id="reelRow"></div>
-  <div class="wrap"><p class="reel-note" id="reelNote"></p></div>
 </section>
 
 <!-- RESULTS -->
 <section class="results" id="results" aria-labelledby="resH">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2" id="resH">Real numbers.<br>Real accounts.<span class="tag">Results</span></h2>
-      <p class="lede">Straight from our clients' Instagram Insights. Tap any card to see the full screenshot.</p>
+      <h2 class="h2" id="resH">Receipts,<br> not promises.<span class="tag">Results</span></h2>
+      <p class="lede">Lifted straight from our clients' Instagram Insights. Tap a card to see the screenshot.</p>
     </div>
     <div class="bento" id="bento"></div>
   </div>
@@ -653,12 +647,12 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <!-- 4. CLIENTS -->
 <section class="clients blue" id="clients" aria-labelledby="clientsH">
   <div class="wrap">
-    <div class="kick"><span id="clientsH">Clients We Handled</span><span class="tag">Brands</span></div>
-    <h2 class="rocket" id="rocket">We built the rocket,<br>they flew.</h2>
+    <div class="kick"><span class="tag">Clients</span></div>
+    <h2 class="rocket" id="clientsH">We built the rocket.<br> They flew.</h2>
   </div>
   <div class="wave" aria-label="Client logos"><div class="wave-row" id="waveRow"></div></div>
-  <div class="numbers" aria-label="Numbers">
-    <span class="tag">Numbers</span>
+  <div class="numbers" aria-label="The scoreboard">
+    <span class="tag">The scoreboard</span>
     <div class="wrap nums" id="nums"></div>
   </div>
 </section>
@@ -667,8 +661,8 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <section class="services" id="services" aria-labelledby="svcH">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2" id="svcH">What we do<br>(and do really well)<span class="tag">Services</span></h2>
-      <p class="lede">Four disciplines under one roof. Tap a card to see what's inside.</p>
+      <h2 class="h2" id="svcH">Four ways to make noise.<br> One roof.<span class="tag">Services</span></h2>
+      <p class="lede">Tap a card and peek inside.</p>
     </div>
     <div class="stack" id="stack"></div>
   </div>
@@ -677,7 +671,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <!-- 6. TESTIMONIALS -->
 <section class="testi blue" id="testimonials" aria-labelledby="tH">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h2" id="tH">Customer<br>Testimonials<span class="tag alt">Kind words</span></h2></div>
+    <div class="sec-head"><h2 class="h2" id="tH">Don't take our<br> word for it<span class="tag alt">Testimonials</span></h2></div>
     <div class="trun"><div class="tgrid" id="tgrid"></div></div>
   </div>
 </section>
@@ -685,7 +679,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <!-- 7. FAQ -->
 <section class="faq hair" id="faq" aria-labelledby="faqH">
   <div class="wrap faq-grid">
-    <div><h2 class="h2" id="faqH">FAQ<span class="tag">Ask away</span></h2><p class="lede" style="margin-top:24px">Something else on your mind? <a href="#contact">Send us a message</a>.</p></div>
+    <div><h2 class="h2" id="faqH">Still curious?<br> Fire away.<span class="tag">FAQ</span></h2></div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -694,8 +688,8 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 <section class="contact hair" id="contact" aria-labelledby="ctH">
   <div class="wrap c-grid">
     <div>
-      <h2 class="display c-big" id="ctH">Contact</h2>
-      <p class="lede" style="margin-top:24px">Tell us about your brand. We reply within one working day.</p>
+      <h2 class="display c-big" id="ctH">Your move.</h2>
+      <p class="lede" style="margin-top:24px">Got a brand that deserves more noise? Tell us about it. We reply within one working day.</p>
       <div class="cinfo">
         <a class="cinfo-row" href="tel:+918939266362"><small>Phone</small><b>+91 89392 66362</b></a>
         <div><small>City</small><b>Bangalore</b></div>
@@ -707,7 +701,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
       <div class="f"><input id="fEmail" type="email" placeholder=" " autocomplete="email" required><label for="fEmail">Email</label><span class="err" aria-live="polite"></span></div>
       <div class="f full"><input id="fPhone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="fPhone">Phone</label><span class="err" aria-live="polite"></span></div>
       <div class="f full"><textarea id="fMsg" placeholder=" " required></textarea><label for="fMsg">Message</label><span class="err" aria-live="polite"></span></div>
-      <div class="send"><small>We'll never share your details.</small><button type="submit" class="btn primary"><span class="lbl">Send</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button></div>
+      <div class="send"><small>Your details stay with us.</small><button type="submit" class="btn primary"><span class="lbl">Send It</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button></div>
       <div class="sent" id="sent" role="status">
         <b>Your message is ready to send</b>
         <p>Open it in your email app, or copy it and email <span class="em-text"></span>.</p>
@@ -719,7 +713,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 
 <!-- 9. EMAIL -->
 <section class="email blue" aria-label="Email">
-  <div class="wrap"><p>Or skip the form and write to us</p><a class="em-link em-text" href="#" data-cursor="Write"></a></div>
+  <div class="wrap"><p>Not a forms person? Write to</p><a class="em-link em-text" href="#"></a></div>
 </section>
 
 <!-- 10. CAREERS -->
@@ -727,9 +721,9 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
   <div class="wrap">
     <div class="car blue">
       <span class="ring" aria-hidden="true"></span><span class="ring b" aria-hidden="true"></span>
-      <h2 id="carH">Careers</h2>
-      <div><p id="carLine"></p><a class="btn light" id="apply" href="#"><span class="lbl">Apply</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a></div>
-      <span class="tag">We're hiring</span>
+      <h2 id="carH">Come make noise with us.</h2>
+      <div><p id="carLine"></p><a class="btn light" id="apply" href="#"><span class="lbl">Show Us Your Stuff</span><span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a></div>
+      <span class="tag">Careers</span>
     </div>
   </div>
 </section>
@@ -737,7 +731,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
 
 <footer class="blue">
   <div class="wrap"><div class="giant mk" id="giant" aria-hidden="true" style="--m:url(media/c06f6198f196.png)"></div></div>
-  <div class="wrap fbar"><span>© <span id="yr"></span> BlewUP Creative Marketing Agency · Bangalore</span><a class="em-link em-text" href="#"></a></div>
+  <div class="wrap fbar"><span>© 2026 BlewUP Creative Marketing Agency · Bangalore · <a class="em-link em-text" href="#">hello@letsblewup.com</a></span></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Video player">
@@ -781,10 +775,13 @@ const optH = ar => Math.round(Math.max(30, Math.min(64, Math.sqrt(3600/ar))));
 const mask = (l,extra="") => `<span class="mk" style="--m:url(${l.u});--ar:${l.ar};${l.h?`--h:${l.h};`:""}${extra}"></span>`;
 
 const ABOUT = {
-  statement:"BlewUP is a creative marketing agency from Bangalore. We help brands get seen, heard and remembered, with bold ideas, content that feels human and marketing that actually moves numbers.",
-  sectorsIntro:"We work with brands of every kind, including:",
+  paras:[
+    "We're BlewUP, a creative marketing agency from Bangalore with a soft spot for brands that have something to say. We bring bold ideas, content that sounds like a person wrote it, and marketing that moves the numbers, not just the mood.",
+    "No relay race between five vendors. Strategy, shoots, reels, design, websites and ads happen in-house, with one team that fusses over your brand like it's ours."
+  ],
+  sectorsIntro:"From lattes to launch days",
   sectors:["Cafés & restaurants","Food & FMCG","Beauty & skincare","Fashion & activewear","Healthcare & clinics","Wellness & Ayurveda","Home décor & florists","Kids & education","Events & weddings","Lifestyle & retail","Real estate","Startups & D2C"],
-  more:["Strategy, shoots, reels, design, websites and ads, all handled in-house by one team that treats your brand like its own.","Don't see your industry? We love a new challenge, so tell us about yours."]
+  close:"Not on the list? Ooh, a first. Tell us everything."
 };
 
 const REELS = [ // HD: src = 6s silent preview (720p), full = full reel with sound (1080p where the source allows)
@@ -836,28 +833,30 @@ const RESULTS = [ // case-study cards: metric + context + cropped Insights proof
   { k:"blue", sec:"Activewear launch", m:"7.6K", t:"views on the launch reel", sm:"Top four reels each crossed 1.8K views", crop:"media/c7d7f33389f7.jpg", full:"media/a35fb534cb66.jpg" }
 ];
 
-const CLIENTS = [ // brief order first, then the other logos from the Drive folder. No logo file yet → name is typeset.
+const CLIENTS = [ // Logo file where we have one. No file yet → the name is typeset as a placeholder.
   { name:"Beyondd Coffee", logo:"beyondd" }, { name:"Akte Active", logo:"akte" }, { name:"Shafeen Beauty", logo:"sk" },
   { name:"N Griffin", logo:"griffin" }, { name:"Nura Health Care", logo:"nura" }, { name:"Crumbs & Soul", logo:"crumbs" },
   { name:"Brownd" }, { name:"Lotzi" }, { name:"Off Ground", logo:"offground" }, { name:"The Highrange Flora", logo:"highrange" },
   { name:"Madura Foods", logo:"madura" }, { name:"Toycle", logo:"toycle" }, { name:"Playful Explorers", logo:"playful" },
-  { name:"Yellove Creations", logo:"yellove" }
+  { name:"Yellove Creations", logo:"yellove" }, { name:"Hidden Money" }, { name:"VeaChoc" },
+  { name:"Magnivero Group" }, { name:"Induvastra" }, { name:"Seethama Vindu Bhojanam" },
+  { name:"Rockford International School" }
 ];
 
-const NUMBERS = [ {to:10,suf:"+",label:"Brands launched"}, {to:100,suf:"+",label:"Projects delivered"}, {to:150,suf:"+",label:"Moodboards created"}, {to:94,suf:"%",label:"Happy clients"} ];
+const NUMBERS = [ {to:10,suf:"+",label:"brands off the launchpad"}, {to:100,suf:"+",label:"projects, out the door"}, {to:150,suf:"+",label:"moodboards (we really love a moodboard)"}, {to:94,suf:"%",label:"happy clients"} ];
 
 const SERVICES = [
-  { name:"Branding & Identity", line:"Make your mark, boldly and beautifully.", c:"var(--peach)",
-    text:"Strategy, naming, logo and a full visual system, so your brand looks and sounds the same everywhere it shows up.",
+  { name:"Branding & Identity", line:"Be the one they can pick out of a crowd.", c:"var(--peach)",
+    text:"Strategy, name, logo and a full visual system, so your brand is unmistakably you, from the packet to the profile picture.",
     items:["Brand strategy","Logo design","Visual identity","Brand guidelines","Packaging"] },
-  { name:"Web Design and Development", line:"Pretty and powerful websites that actually work.", c:"var(--green)",
-    text:"Fast, good-looking sites designed to convert, built in-house and looked after once they're live.",
+  { name:"Web Design and Development", line:"Good looks with a day job.", c:"var(--green)",
+    text:"Fast, handsome sites built to turn visitors into customers, made in-house and cared for after launch.",
     items:["UI/UX design","Development","Landing pages","E-commerce","Maintenance"] },
-  { name:"Content Creation", line:"Words, visuals, and videos that speak human.", c:"var(--pink)",
-    text:"Reels, shoots and creatives that feel like you. We plan, script, shoot, edit and post.",
+  { name:"Content Creation", line:"Stuff people actually want to watch.", c:"var(--pink)",
+    text:"Reels, shoots and creatives that feel like you on your best day. We plan, script, shoot, edit and post.",
     items:["Reels & short video","Photography","Copywriting","Scripting","Creator collabs"] },
-  { name:"Digital Marketing", line:"Get seen. Get clicks. Get results.", c:"var(--lav)",
-    text:"Social, paid and search campaigns built around your goals, with clear monthly reporting.",
+  { name:"Digital Marketing", line:"Right people. Right feed. Right now.", c:"var(--lav)",
+    text:"Social, paid and search campaigns aimed at your goals, with a clear monthly report on what happened.",
     items:["Social media management","Meta & Google ads","SEO","Influencer marketing","Reporting"] }
 ];
 
@@ -878,40 +877,39 @@ const TESTIMONIALS = [
     quote:"From moodboards to final creatives, every detail felt considered. They understood our aesthetic from day one." }
 ];
 
-const FAQ = [ // brief: to be supplied — drafts
-  { q:"What services do you offer?", a:"Branding, websites, content creation (reels, shoots, copy) and digital marketing. Hire us for one, or all four." },
-  { q:"How long does a project take?", a:"A brand identity usually takes 3 to 5 weeks and a website 4 to 8. Monthly content starts within a week of kickoff." },
-  { q:"Do you shoot on location?", a:"Yes. We shoot across Bangalore at your space or ours, and plan everything in advance so shoot days run smoothly." },
-  { q:"Do you work with brands outside Bangalore?", a:"Yes. We're based in Bangalore and work with brands across India remotely." },
-  { q:"How does payment work?", a:"Projects are split into an advance and a final payment. Monthly retainers are billed at the start of each month." }
+const FAQ = [
+  { q:"So, what do you actually do?", a:"Brands, websites, content (reels, shoots, copy) and digital marketing. Pick one, or grab the full set of four." },
+  { q:"How soon can we see it?", a:"Good things, quick-ish: a brand identity usually takes 3 to 5 weeks, a website 4 to 8, and monthly content starts within a week of kickoff." },
+  { q:"Will you come to us?", a:"Cameras packed. We shoot across Bangalore, your space or ours, and plan ahead so shoot day is a breeze." },
+  { q:"Not in Bangalore?", a:"No problem. We're based here and work remotely with brands across India." },
+  { q:"Let's talk money.", a:"Simple: projects are split into an advance and a final payment. Monthly retainers are billed at the start of each month." }
 ];
 
-const CAREERS = { line:"Creators, designers, editors and marketers: if you live for good ideas, we'd love to meet you.", apply:"" };
+const CAREERS = { line:"We're hiring. Creators, designers, editors and marketers: if a good idea keeps you up at night, come lose sleep with us.", apply:"" };
 /* ================================================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const todo = t => DRAFT ? ` <span class="todo">${esc(t)}</span>` : "";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fine = matchMedia("(pointer:fine)").matches;
 const hasGsap = !!(window.gsap && window.ScrollTrigger) && !reduce;
 if(!DRAFT) document.body.classList.remove("draft");
 if(reduce) document.documentElement.classList.add("reduced");
-$("#yr").textContent = new Date().getFullYear();
 $$(".em-link").forEach(a=>a.href="mailto:"+EMAIL);
 $$(".em-text").forEach(e=>e.textContent=EMAIL);
 const arrow = `<span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>`;
 
 /* ---------- content render ---------- */
 // about
-$("#statement").textContent = ABOUT.statement;
-$("#sectors").innerHTML = ABOUT.sectors.map(x=>`<span>${esc(x)}</span>`).join("");
-$("#aboutSub").innerHTML = ABOUT.more.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#aboutBody").innerHTML = ABOUT.paras.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#sectorsIntro").textContent = ABOUT.sectorsIntro;
+$("#sectors").innerHTML = ABOUT.sectors.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#aboutClose").textContent = ABOUT.close;
 
 // reels (duplicated for a seamless loop)
 (function(){
-  const card = (r,i,dup) => `<button class="reel" data-i="${i}" data-cursor="Play" ${dup?'aria-hidden="true" tabindex="-1"':`aria-label="Play reel ${i+1} of ${REELS.length} with sound"`}>
-    <video src="${esc(r.src)}" poster="${esc(r.poster)}" muted loop playsinline preload="none"></video>
+  const card = (r,i,dup) => `<button class="reel" data-i="${i}" ${dup?'aria-hidden="true" tabindex="-1"':`aria-label="Play reel ${i+1} of ${REELS.length} with sound"`}>
+    <video data-src="${esc(r.src)}" poster="${esc(r.poster)}" muted loop playsinline preload="none"></video>
     <span class="snd" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
   </button>`;
   const set = REELS.map((r,i)=>card(r,i,false)).join("");
@@ -922,7 +920,11 @@ $("#aboutSub").innerHTML = ABOUT.more.map(p=>`<p>${esc(p)}</p>`).join("");
   row.addEventListener("focusin",()=>row.classList.add("paused"));
   row.addEventListener("focusout",()=>row.classList.remove("paused"));
   // play visible reel videos only
-  const io = new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target.querySelector("video"); if(!v) return; if(e.isIntersecting && !reduce) v.play().catch(()=>{}); else v.pause(); }),{threshold:.2});
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target.querySelector("video"); if(!v) return;
+    if(e.isIntersecting && !reduce){ if(!v.getAttribute("src")) v.src=v.dataset.src; v.play().catch(()=>{}); }
+    else v.pause();
+  }),{rootMargin:"160px 0px",threshold:.2});
   $$(".reel").forEach(r=>io.observe(r));
   // lightbox
   const lb = $("#lb"), lv = $("#lbVideo");
@@ -942,7 +944,7 @@ $("#aboutSub").innerHTML = ABOUT.more.map(p=>`<p>${esc(p)}</p>`).join("");
   const fills = ["","brand","","dark","","brand"];
   const one = (dup) => CLIENTS.map((c,i)=>{
     const y = Math.round(Math.sin(i*0.95)*30), r = (i%2?1:-1)*(3+(i%3)*2.5);
-    return `<div class="lp ${fills[i%fills.length]}" style="--y:${y}px;--r:${r}deg" ${dup?'aria-hidden="true"':`role="img" aria-label="${esc(c.name)}"`}>${c.logo&&LC[c.logo]?`<img src="${esc(LC[c.logo].u)}" alt="" style="--h:${Math.round(optH(LC[c.logo].ar)*1.3)}">`:`<span>${esc(c.name)}</span>`}</div>`;
+    return `<div class="lp ${fills[i%fills.length]}" style="--y:${y}px;--r:${r}deg" ${dup?'aria-hidden="true"':`role="img" aria-label="${esc(c.name)}"`}>${c.logo&&LC[c.logo]?`<img src="${esc(LC[c.logo].u)}" alt="" style="--h:${Math.round(optH(LC[c.logo].ar)*1.3)}" loading="lazy" decoding="async">`:`<span>${esc(c.name)}</span>`}</div>`;
   }).join("");
   $("#waveRow").innerHTML = one(false) + one(true);
 })();
@@ -952,10 +954,10 @@ $("#nums").innerHTML = NUMBERS.map(n=>`<div class="n"><b data-to="${n.to}" data-
 
 // services + faq (accordion)
 $("#stack").innerHTML = SERVICES.map((s,i)=>`<article class="svc" style="--c:${s.c};--i:${i}">
-  <button class="svc-top" aria-expanded="false" aria-controls="sv${i}" data-cursor="${i===0?"Open":"Open"}"><span><h3>${esc(s.name)}</h3><span class="line">${esc(s.line)}</span></span><span class="plus" aria-hidden="true"></span></button>
-  <div class="dr" id="sv${i}"><div><div class="body"><p>${esc(s.text)}${i===0?todo("details to supply"):""}</p><div class="chips">${s.items.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div></div>
+  <button class="svc-top" aria-expanded="false" aria-controls="sv${i}"><span><h3>${esc(s.name)}</h3><span class="line">${esc(s.line)}</span></span><span class="plus" aria-hidden="true"></span></button>
+  <div class="dr" id="sv${i}"><div><div class="body"><p>${esc(s.text)}</p><div class="chips">${s.items.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></div></div>
 </article>`).join("");
-$("#faqList").innerHTML = FAQ.map((f,i)=>`<div class="qa"><button class="qa-b" aria-expanded="false" aria-controls="fq${i}">${esc(f.q)}<span class="plus" aria-hidden="true"></span></button><div class="dr" id="fq${i}"><div><p>${esc(f.a)}${i===0?todo("draft answers"):""}</p></div></div></div>`).join("");
+$("#faqList").innerHTML = FAQ.map((f,i)=>`<div class="qa"><button class="qa-b" aria-expanded="false" aria-controls="fq${i}">${esc(f.q)}<span class="plus" aria-hidden="true"></span></button><div class="dr" id="fq${i}"><div><p>${esc(f.a)}</p></div></div></div>`).join("");
 $$(".svc-top,.qa-b").forEach(b=>b.addEventListener("click",()=>{
   const p = b.parentElement, o = !p.classList.contains("open");
   p.classList.toggle("open",o); b.setAttribute("aria-expanded",o);
@@ -968,13 +970,13 @@ $$(".svc-top,.qa-b").forEach(b=>b.addEventListener("click",()=>{
     const ini = t.brand.split(/\s+/).map(w=>w[0]).join("").slice(0,2);
     return `<figure class="t" style="margin:0" ${dup?'aria-hidden="true"':""}><div><div class="mark" aria-hidden="true">“</div><q>${esc(t.quote)}</q>
       ${t.approved?"":'<span class="draft">Draft — awaiting client approval</span>'}</div>
-      <figcaption class="who"><span class="lg">${t.logo?mask(L[t.logo]):esc(ini)}</span><span><b>${esc(t.name||("Team " + t.brand))}</b><small>${esc(t.brand)}</small></span></figcaption></figure>`;
+      <figcaption class="who"><span class="lg">${t.logo?mask(L[t.logo]):esc(ini)}</span><span><b>${esc(t.name||("Team " + t.brand))}</b></span></figcaption></figure>`;
   };
   $("#tgrid").innerHTML = TESTIMONIALS.map(t=>card(t,false)).join("") + TESTIMONIALS.map(t=>card(t,true)).join("");
 })();
 
 // careers
-$("#carLine").innerHTML = esc(CAREERS.line) + todo("roles to supply");
+$("#carLine").textContent = CAREERS.line;
 $("#apply").href = CAREERS.apply || `mailto:${EMAIL}?subject=${encodeURIComponent("Application – BlewUP")}`;
 
 /* ---------- shared image gallery (lightbox) ---------- */
@@ -994,7 +996,7 @@ $("#apply").href = CAREERS.apply || `mailto:${EMAIL}?subject=${encodeURIComponen
   $("#bento").innerHTML = RESULTS.map((r,i)=>{
     const txt = `<div class="top"><span class="rsec">${esc(r.sec)}</span>${arrow}</div><div class="m">${esc(r.m)}</div><div class="rt">${esc(r.t)}<small>${esc(r.sm)}</small></div>`;
     const proof = `<div class="proof"><img src="${esc(r.crop)}" alt="" loading="lazy" decoding="async"></div><span class="src">Source: Instagram Insights</span>`;
-    return `<button class="rc ${r.k}" data-i="${i}" aria-label="${esc(r.m+" "+r.t+", "+r.sec)}. Open the Insights screenshot" data-cursor="Proof">${txt}${proof}</button>`;
+    return `<button class="rc ${r.k}" data-i="${i}" aria-label="${esc(r.m+" "+r.t+", "+r.sec)}. Open the Insights screenshot">${txt}${proof}</button>`;
   }).join("");
   $("#bento").addEventListener("click",e=>{ const b=e.target.closest(".rc"); if(b) openGallery(full,+b.dataset.i); });
   if(hasGsap) gsap.from(".rc",{opacity:0,y:40,duration:1,ease:"expo.out",stagger:.08,scrollTrigger:{trigger:"#bento",start:"top 85%",once:true}});
@@ -1003,7 +1005,7 @@ $("#apply").href = CAREERS.apply || `mailto:${EMAIL}?subject=${encodeURIComponen
 /* ---------- creatives: stacked card deck ---------- */
 (function(){
   const deck=$("#deck"), n=CREATIVES.length, urls=CREATIVES.map(c=>c.u);
-  deck.innerHTML = CREATIVES.map((c,i)=>`<button class="dk" data-i="${i}" aria-label="Creative ${i+1} of ${n}" data-cursor="View"><img src="${esc(c.u)}" alt="" loading="${i<4||i>n-3?"eager":"lazy"}" decoding="async"><span class="zoom" aria-hidden="true">+</span></button>`).join("");
+  deck.innerHTML = CREATIVES.map((c,i)=>`<button class="dk" data-i="${i}" aria-label="Creative ${i+1} of ${n}"><img src="${esc(c.u)}" alt="" loading="${i<4||i>n-3?"eager":"lazy"}" decoding="async"><span class="zoom" aria-hidden="true">+</span></button>`).join("");
   const cards=[...deck.children]; let cur=0, timer=null, hover=false;
   const layout=()=>{
     const mob = innerWidth<700, gap = mob ? innerWidth*.2 : Math.min(230, innerWidth*.15);
@@ -1042,19 +1044,6 @@ $("#apply").href = CAREERS.apply || `mailto:${EMAIL}?subject=${encodeURIComponen
   const nav=$("#nav"); let last=0;
   const on=()=>{ const y=scrollY; nav.classList.toggle("solid", y>40); nav.classList.toggle("hide", y>last && y>innerHeight*1.2 && !$("#menu").classList.contains("open")); last=y; };
   addEventListener("scroll",on,{passive:true}); on();
-})();
-
-// cursor
-(function(){
-  if(!fine || reduce) return;
-  const c=$("#cursor"), lab=c.querySelector("span"); let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
-  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;},{passive:true});
-  (function loop(){ cx+=(x-cx)*.2; cy+=(y-cy)*.2; c.style.transform=`translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
-  document.addEventListener("pointerover",e=>{
-    const t=e.target.closest("[data-cursor]"), l=e.target.closest("a,button,input,textarea");
-    c.classList.toggle("big",!!t); lab.textContent = t ? t.dataset.cursor : "";
-    c.classList.toggle("link",!t && !!l);
-  });
 })();
 
 // smooth scroll + anchor links
@@ -1129,18 +1118,22 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
   const fr = $("#filmFrame");
   const src = AD_FILM.src;
   if(src){
-    // silent 720p loop in the frame (light, autoplays everywhere); full HD with sound in the lightbox
+    // silent loop stays unloaded until the showreel nears the viewport; full film with sound loads on Sound On
     const v=document.createElement("video");
-    v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.autoplay=true;
+    v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true;
     v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline","");
-    v.preload="auto"; if(AD_FILM.poster) v.poster=AD_FILM.poster;
-    v.src = AD_FILM.loop || src;
+    v.preload="none"; if(AD_FILM.poster) v.poster=AD_FILM.poster;
     $("#filmPh").replaceWith(v);
-    const go=()=>{ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
-    go(); v.addEventListener("canplay",go,{once:true});
-    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) go(); else v.pause(); }),{threshold:.05}).observe(fr);
-    ["touchstart","pointerdown","scroll"].forEach(t=>addEventListener(t,()=>{ if(v.paused) go(); },{passive:true,once:true}));
-    fr.addEventListener("click",()=>$("#watchBtn").click());
+    let armed=false;
+    const go=()=>{ if(!armed) return; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
+    const arm=()=>{
+      if(armed) return; armed=true;
+      v.preload="metadata"; v.src=AD_FILM.loop || src;
+      v.addEventListener("canplay",go,{once:true}); go();
+    };
+    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ arm(); go(); } else if(armed) v.pause(); }),{rootMargin:"40% 0px",threshold:0}).observe(fr);
+    addEventListener("pointerdown",()=>{ if(armed && v.paused) go(); },{passive:true,once:true});
+    fr.addEventListener("click",e=>{ if(e.target.closest("#watchBtn")) return; $("#watchBtn").click(); });
   }
   else { $("#watchBtn").hidden = true; }
   const lb=$("#lb"), lv=$("#lbVideo");
@@ -1180,18 +1173,18 @@ if(hasGsap){
 if(hasGsap){
   gsap.registerPlugin(ScrollTrigger);
   // about: words light up as you read
-  gsap.from("#sectors span",{opacity:0,y:14,duration:.6,ease:"power3.out",stagger:.04,scrollTrigger:{trigger:"#sectors",start:"top 88%",once:true}});
+  gsap.from("#sectors li",{opacity:0,y:14,duration:.6,ease:"power3.out",stagger:.04,scrollTrigger:{trigger:"#sectors",start:"top 88%",once:true}});
   // rocket headline: condensed → expanded as it enters
-  gsap.fromTo("#rocket",{fontStretch:"62%"},{fontStretch:"112%",ease:"none",scrollTrigger:{trigger:"#rocket",start:"top 95%",end:"top 35%",scrub:true}});
+  gsap.fromTo("#clientsH",{fontStretch:"62%"},{fontStretch:"112%",ease:"none",scrollTrigger:{trigger:"#clientsH",start:"top 95%",end:"top 35%",scrub:true}});
   // wave strip drifts with scroll speed
   // numbers count up
   $$("#nums b").forEach(b=>{ const o={v:0}, to=+b.dataset.to, suf=b.dataset.suf;
     gsap.to(o,{v:to,duration:1.8,ease:"power3.out",scrollTrigger:{trigger:b,start:"top 85%",once:true},onUpdate:()=>b.textContent=Math.round(o.v)+suf}); });
   // services stack: cards behind shrink slightly
   $$(".svc").forEach((c,i,arr)=>{ if(i===arr.length-1) return;
-    gsap.to(c,{scale:.94,filter:"brightness(.86)",ease:"none",scrollTrigger:{trigger:arr[i+1],start:"top bottom",end:"top 30%",scrub:true}}); });
+    gsap.to(c,{scale:.96,ease:"none",scrollTrigger:{trigger:arr[i+1],start:"top bottom",end:"top 30%",scrub:true}}); });
   // section reveals
-  $$(".sec-head,.qa,.cinfo,.about-side,.c-big,.car").forEach(el=>{
+  $$(".sec-head,.qa,.cinfo,.about-body,.c-big,.car").forEach(el=>{
     gsap.from(el,{opacity:0,y:40,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
   });
   // footer wordmark inflates
