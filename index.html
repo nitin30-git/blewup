@@ -235,26 +235,9 @@ body:not(.draft) .todo{display:none}
 .si .nm{font-weight:800;font-stretch:112%;font-size:calc(24px * var(--k));letter-spacing:-.04em;white-space:nowrap;color:var(--ink);line-height:1}
 
 /* ===== 2a. FILM (ad video grows to full screen) ===== */
-.film{position:relative;height:160vh}
+.film{position:relative;height:240vh}
 .film-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.player{position:relative;z-index:3;width:min(760px,68vw);background:#D5E2F4;color:#0B2C6E;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #7E96B8,0 22px 40px rgba(0,16,50,.35)}
-.player-title{display:flex;align-items:center;gap:8px;height:28px;padding:0 6px 0 10px;background:linear-gradient(90deg,#0B2C6E,#004AAD 42%,#1E6AD4);color:#F4ECDD;font-weight:700;font-size:13px;letter-spacing:.04em}
-.player-title b{flex:1}
-.wbtn{width:18px;height:16px;background:#D5E2F4;color:#0B2C6E;display:grid;place-items:center;font-size:11px;line-height:1;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #7E96B8}
-.player-menu{display:flex;gap:16px;padding:3px 10px;background:#E4EDF8;font-size:12px;font-weight:650;box-shadow:inset 0 -1px 0 #8AA4C4}
-.player-screen{position:relative;background:#061428;aspect-ratio:16/9}
-.player-screen video,.player-screen .film-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-ph{display:grid;place-items:center;text-align:center;color:#fff}
-.player-controls{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#E4EDF8}
-.tbtn{width:28px;height:22px;background:#D5E2F4;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #7E96B8;display:grid;place-items:center}
-.seek{flex:1;height:12px;background:#0B2C6E;box-shadow:inset 1px 1px 0 #061428}
-.seek i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:repeating-linear-gradient(90deg,#B4E8C6 0 8px,#004AAD 8px 10px)}
-.time{font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;min-width:92px}
-.pcloud{position:absolute;z-index:5;width:18px;height:12px;background:#F4ECDD;box-shadow:10px 0 #F4ECDD,20px 0 #E7F0FF,-8px 6px #F4ECDD,8px 6px #F4ECDD,22px 6px #F4ECDD,2px 12px #F4ECDD,16px 12px #E7F0FF;animation:bob 7s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -10px}}
-.film-cap{position:absolute;left:0;right:0;bottom:18px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--pad);color:#fff;pointer-events:none}
-.film-cap .film-kicker{font-size:clamp(22px,3vw,40px);font-weight:850;letter-spacing:-.04em;margin:0}
-.film-deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.film-frame{position:absolute;left:0;right:0;top:50%;height:min(100%,56.25vw);transform:translateY(-50%);clip-path:inset(22% 24% round 36px);will-change:clip-path}
 .film-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background-color:#003A8C;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px),radial-gradient(120% 90% at 80% 0%,rgba(255,255,255,.18),transparent 60%);background-size:16px 16px,auto}
 .film-ph .mk{width:min(40vw,520px);aspect-ratio:600/227;color:var(--cream);margin:0 auto 18px}
 .film-ph p{font-weight:600;opacity:.8}
@@ -438,18 +421,6 @@ dialog.lb::backdrop{background:rgba(3,8,22,.9);backdrop-filter:blur(10px)}
 .testi{padding:var(--rhythm) 0}
 .testi .sec-head{position:relative;z-index:3}
 .testi .blk.script{position:relative;z-index:2;margin-left:.16em}
-#aboutH{flex-direction:column;align-items:flex-start}
-.about-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-#aboutH .about-script{display:block;font-size:1.45em;margin:.02em 0 0 .35em;transform:rotate(-4deg);z-index:2;line-height:1}
-.about .wrap,.design .wrap{position:relative;z-index:2}
-.about{position:relative}
-.about-scene{position:absolute;right:2vw;top:72px;width:min(36vw,460px);z-index:1;pointer-events:none}
-.about-scene img{width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
-.recdot{position:absolute;left:19%;top:24%;width:10px;height:10px;background:#E8336B;animation:rec 1.2s steps(2,end) infinite}
-@keyframes rec{50%{opacity:.2}}
-.about-side,.design-side{position:absolute;inset:0;pointer-events:none;z-index:1}
-@media (min-width:1101px){.about .wrap{max-width:700px;margin-left:max(17vw,200px)}}
-@media (max-width:1100px){.about-scene{position:relative;right:auto;top:auto;width:min(100%,520px);margin:18px auto 0}}
 .trun{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
 .tgrid{display:flex;gap:18px;width:max-content;animation:reelrun 70s linear infinite;padding:6px 0}
 .trun:hover .tgrid{animation-play-state:paused}
@@ -562,10 +533,7 @@ footer{padding:clamp(48px,7vw,96px) 0 28px;overflow:hidden}
   .bento{grid-template-columns:1fr;grid-auto-rows:auto}
   .rc .rt{min-height:0}
   .rc .proof{height:200px}
-  .film{height:120vh}
-  .film-deco,.about-side,.design-side{display:none}
-  .player{width:min(94vw,520px)}
-  .player-menu{display:none}
+  .film{height:170vh}
   .film-title{padding:12px 14px}
   .film-title .film-kicker{font-size:24px}
   .film-title p{font-size:12px;margin-top:4px}
@@ -660,8 +628,7 @@ main > section:not(:last-child)::after{
   .px{width:32px;height:32px}
   .px.m-hide{display:none}
   .hero h1.collage{font-size:clamp(30px,8.2vw,42px)}
-  .lay,.film-deco,.about-side,.design-side{display:none}
-  .about-scene{position:relative;right:auto;top:auto;width:min(100%,480px);margin:16px auto 0}
+  .lay{display:none}
   .h2.collage,.rocket.collage,.c-big.collage,.car h2.collage{font-size:clamp(28px,7.4vw,40px)}
 }
 
@@ -690,7 +657,6 @@ html.booming{overflow:hidden}
   .reel-row,.wave-row{animation:none}
   body::after{animation:none}
   .press-start{animation:none}
-  .pcloud{animation:none}
   #boom{display:none!important}
   html.booming{overflow:auto}
 }
@@ -808,14 +774,20 @@ html.booming{overflow:hidden}
   <span class="px m-hide" style="--i:url(icons/pixel/sticker.svg);--c:#FFC4E6;left:168px;top:150px;--r:10deg" data-p="-0.02" aria-hidden="true"></span>
   <canvas id="pix" aria-hidden="true"></canvas>
   <div class="lay" aria-hidden="true">
-    <img class="prop" src="media/photos/glasses.webp" alt="" style="left:-48px;top:78px;--w:150px;--r:-12deg" data-p="0.03" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/coffee.webp" alt="" style="left:168px;top:72px;--w:110px;--r:10deg" data-p="0.02" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/headphones.webp" alt="" style="left:-70px;bottom:8px;--w:240px;--r:-12deg" data-p="-0.03" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/mouse.webp" alt="" style="left:28%;bottom:18px;--w:160px;--r:6deg" data-p="0.04" loading="lazy" decoding="async">
-    <svg class="doodle" style="left:160px;top:150px;--w:36px;--r:-10deg" data-p="0.02" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 4 L22 16 L34 18 L22 20 L20 34 L18 20 L6 18 L18 16 Z"/></svg>
-    <svg class="doodle" style="left:46%;bottom:120px;--w:70px" data-p="0.03" viewBox="0 0 80 36" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H62"/><path d="M50 8 L68 20 L50 32"/></svg>
-    <img class="prop" src="media/photos/lens.webp" alt="" style="right:-150px;top:8%;--w:200px;--r:16deg" data-p="-0.03" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/pencil.webp" alt="" style="right:6px;bottom:90px;--w:70px;--r:20deg" data-p="0.02" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/notes.webp" alt="" style="left:-28px;top:92px;--w:96px;--r:-10deg" data-p="0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/marker.webp" alt="" style="left:92px;top:90px;--w:70px;--r:32deg" data-p="0.02" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/laptop.webp" alt="" style="left:188px;top:80px;--w:84px;--r:-8deg" data-p="0.03" loading="lazy" decoding="async">
+    <svg class="doodle" style="left:360px;top:92px;--w:52px;--r:6deg" data-p="0.05" viewBox="0 0 64 48" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28 L32 6 L28 42 Z"/><path d="M32 6 L60 24 L28 42"/><path d="M18 30 L28 42"/></svg>
+    <svg class="doodle" style="left:150px;top:168px;--w:28px;--r:-12deg" data-p="-0.02" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 4 L22 16 L34 18 L22 20 L20 34 L18 20 L6 18 L18 16 Z"/></svg>
+    <img class="prop" src="media/props/headphones.webp" alt="" style="left:-56px;bottom:4px;--w:108px;--r:-16deg" data-p="-0.03" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/mic.webp" alt="" style="left:78px;bottom:52px;--w:58px;--r:8deg" data-p="0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/clapper.webp" alt="" style="left:38%;bottom:72px;--w:128px;--r:-6deg" data-p="0.02" loading="lazy" decoding="async">
+    <svg class="doodle" style="left:58%;bottom:36px;--w:64px;--r:-8deg" data-p="0.03" viewBox="0 0 80 36" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H62"/><path d="M50 8 L68 20 L50 32"/></svg>
+    <svg class="doodle" style="left:16px;bottom:150px;--w:36px;--r:12deg" data-p="-0.02" viewBox="0 0 40 56" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 6 a10 10 0 0 1 0 20 c-8 2-12 8-12 14 h24 c0-6-4-12-12-14 a10 10 0 0 1 0-20"/><path d="M16 44 h8 M18 48 h4"/><path d="M8 10 L4 6 M32 10 L36 6 M20 2 V6"/></svg>
+    <img class="prop" src="media/props/tripod.webp" alt="" style="right:-96px;top:18%;--w:150px;--r:4deg" data-p="-0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/ring.webp" alt="" style="right:-118px;top:50%;--w:170px;--r:-6deg" data-p="0.03" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/phone.webp" alt="" style="right:-18px;top:46%;--w:48px;--r:18deg" data-p="0.05" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/camera.webp" alt="" style="right:-70px;bottom:64px;--w:140px;--r:14deg" data-p="-0.02" loading="lazy" decoding="async">
   </div>
   <div class="wrap hero-main">
     <div class="hero-copy">
@@ -845,55 +817,31 @@ html.booming{overflow:hidden}
 <section class="film blue" id="film" aria-labelledby="filmH">
   <h2 id="filmH" class="sr-only">Seen. Heard. Stuck in their heads.</h2>
   <div class="film-pin">
-    <div class="pcloud" style="left:8%;top:12%" data-x="-30vw" data-y="-20vh"></div>
-    <div class="pcloud" style="left:30%;top:6%;animation-delay:-1s" data-x="-10vw" data-y="-30vh"></div>
-    <div class="pcloud" style="left:58%;top:10%;animation-delay:-2s" data-x="16vw" data-y="-24vh"></div>
-    <div class="pcloud" style="left:78%;top:18%;animation-delay:-.4s" data-x="28vw" data-y="-10vh"></div>
-    <div class="pcloud" style="left:6%;top:46%;animation-delay:-1.6s" data-x="-34vw" data-y="4vh"></div>
-    <div class="pcloud" style="left:18%;top:70%;animation-delay:-2.4s" data-x="-20vw" data-y="28vh"></div>
-    <div class="pcloud" style="left:46%;top:76%;animation-delay:-.8s" data-x="4vw" data-y="32vh"></div>
-    <div class="pcloud" style="left:70%;top:64%;animation-delay:-1.2s" data-x="26vw" data-y="20vh"></div>
-    <div class="pcloud" style="left:84%;top:40%;animation-delay:-2s" data-x="32vw" data-y="-6vh"></div>
-    <div class="film-deco" aria-hidden="true">
-      <img class="prop" src="media/photos/camera.webp" alt="" style="left:-30px;top:18%;--w:200px;--r:-12deg" data-p="0.03" loading="lazy" decoding="async">
-      <img class="prop" src="media/photos/mic.webp" alt="" style="right:-20px;bottom:12%;--w:160px;--r:10deg" data-p="-0.02" loading="lazy" decoding="async">
-      <span class="px" style="--i:url(icons/pixel/heart.svg);--c:#FFC4E6;left:6vw;bottom:18%;--r:-8deg"></span>
-      <span class="px" style="--i:url(icons/pixel/gamepad.svg);--c:#F4ECDD;right:6vw;top:16%;--r:8deg"></span>
-    </div>
+    <div class="os" id="osChrome" aria-hidden="true"><div class="os-load"><i id="osLoad"></i></div><div class="os-title"><span>BLEWUP_SHOWREEL.EXE</span><span>_ ▢ ✕</span></div></div>
+    <span class="px-arrow l" aria-hidden="true"></span><span class="px-arrow r" aria-hidden="true"></span>
+    <span class="px" style="--i:url(icons/pixel/heart.svg);--c:#FFC4E6;left:4vw;top:16%;--r:-8deg" data-p="0.02" aria-hidden="true"></span>
+    <span class="px m-hide" style="--i:url(icons/pixel/gamepad.svg);--c:#F4ECDD;right:5vw;bottom:14%;--r:8deg" data-p="-0.02" aria-hidden="true"></span>
+    <span class="px m-hide" style="--i:url(icons/pixel/folder.svg);--c:#FFC6A6;left:6vw;bottom:18%;--r:-6deg" data-p="0.03" aria-hidden="true"></span>
     <div class="film-words" aria-hidden="true"><span id="fwL">Seen.</span><span id="fwR">Heard.</span></div>
-    <div class="player" id="player">
-      <div class="player-title"><b>BLEWUP PLAYER</b><span class="wbtn" aria-hidden="true">_</span><span class="wbtn" aria-hidden="true">□</span><span class="wbtn" aria-hidden="true">×</span></div>
-      <div class="player-menu" aria-hidden="true"><span>Play</span><span>View</span><span>Options</span><span>Help</span></div>
-      <div class="player-screen" id="filmFrame">
-        <div class="film-ph" id="filmPh"><p>Seen. Heard. Stuck in their heads.</p></div>
-      </div>
-      <div class="player-controls">
-        <span class="tbtn" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1h3v8H1zM6 1h3v8H6z" fill="currentColor"/></svg></span>
-        <span class="tbtn" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8"><rect width="8" height="8" fill="currentColor"/></svg></span>
-        <span class="seek" aria-hidden="true"><i id="seekFill"></i></span>
-        <span class="time" id="timeCode">00:00 / 00:00</span>
-        <button class="btn light" id="watchBtn" style="height:28px;padding:0 10px;font-size:12px"><span class="lbl">Sound On</span></button>
+    <div class="film-frame" id="filmFrame">
+      <div class="film-ph" id="filmPh"><div><span class="mk" style="--m:url(media/9ba3905cc2dd.png)"></span><p>Seen. Heard. Stuck in their heads.</p><div class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></div></div></div>
+      <div class="film-title">
+        <div><p class="film-kicker">Stuck in their heads.</p><p>Less talk, more play.</p></div>
+        <button class="btn light" id="watchBtn"><span class="lbl">Sound On</span><span class="ar" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span></button>
       </div>
     </div>
-    <div class="film-cap"><div><p class="film-kicker">Stuck in their heads.</p><p>Less talk, more play.</p></div></div>
   </div>
 </section>
 
 <!-- 2. ABOUT -->
 <section class="about mat" id="about" aria-labelledby="aboutH">
-  <div class="about-side" aria-hidden="true">
-    <img class="prop" src="media/photos/plant.webp" alt="" style="left:-24px;top:160px;--w:120px;--r:-8deg" data-p="0.03" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/calc.webp" alt="" style="left:-16px;bottom:28px;--w:130px;--r:8deg" data-p="-0.02" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/latte.webp" alt="" style="left:8px;top:64px;--w:90px;--r:6deg" data-p="0.02" loading="lazy" decoding="async">
-    <span class="px" style="--i:url(icons/pixel/flag.svg);--c:#004AAD;left:4vw;top:40px;--r:-8deg"></span>
-  </div>
-  <div class="about-scene" aria-hidden="true"><img src="media/set.png" alt=""><span class="recdot"></span></div>
+  <span class="px" style="--i:url(icons/pixel/flag.svg);--c:#004AAD;left:3vw;top:18px;--r:-8deg" data-p="0.02" aria-hidden="true"></span>
   <span class="px" style="--i:url(icons/pixel/camera.svg);--c:#004AAD;right:4vw;top:40%;--r:-6deg" data-p="0.04" aria-hidden="true"></span>
   <span class="px m-hide" style="--i:url(icons/pixel/heart.svg);--c:#FFC4E6;left:3vw;bottom:16%;--r:8deg" data-p="0.03" aria-hidden="true"></span>
   <span class="px m-hide" style="--i:url(icons/pixel/sparkles.svg);--c:#FFC6A6;right:8vw;bottom:12%;--r:-10deg" data-p="-0.02" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2 collage" id="aboutH"><span class="about-line"><span class="blk blu lead" style="--r:-1.5deg">Hi, we make brands</span><span class="tag">About</span></span><span class="blk script about-script" style="--r:-4deg">hard to ignore.</span></h2>
+      <h2 class="h2 collage" id="aboutH"><span class="blk blu lead" style="--r:-1.5deg">Hi, we make brands</span> <span class="blk script tuck" style="--r:-3deg">hard to ignore.</span><span class="tag">About</span></h2>
     </div>
     <div class="about-body" id="aboutBody"></div>
     <p class="about-kicker" id="sectorsIntro"></p>
@@ -906,13 +854,7 @@ html.booming{overflow:hidden}
 
 <!-- CREATIVES (design work) -->
 <section class="design" id="design" aria-labelledby="designH">
-  <div class="design-side" aria-hidden="true">
-    <img class="prop" src="media/photos/pens.webp" alt="" style="left:-12px;top:210px;--w:120px;--r:-18deg" data-p="0.03" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/speckle.webp" alt="" style="left:10px;top:320px;--w:120px;--r:6deg" data-p="-0.02" loading="lazy" decoding="async">
-    <img class="prop" src="media/photos/mug.webp" alt="" style="right:2vw;top:70px;--w:150px;--r:8deg" data-p="0.02" loading="lazy" decoding="async">
-    <span class="px" style="--i:url(icons/pixel/image.svg);--c:#0B2C6E;right:8vw;top:200px;--r:6deg"></span>
-    <span class="px" style="--i:url(icons/pixel/sparkles.svg);--c:#FFC6A6;left:6vw;top:90px;--r:-8deg"></span>
-  </div>
+  <span class="px" style="--i:url(icons/pixel/image.svg);--c:#0B2C6E;left:2vw;top:22%;--r:6deg" data-p="0.03" aria-hidden="true"></span>
   <span class="px m-hide" style="--i:url(icons/pixel/colors-swatch.svg);--c:#004AAD;right:2.5vw;bottom:18%;--r:-7deg" data-p="-0.03" aria-hidden="true"></span>
   <span class="px m-hide" style="--i:url(icons/pixel/sticker.svg);--c:#FFC4E6;right:7vw;top:18%;--r:5deg" data-p="0.02" aria-hidden="true"></span>
   <div class="wrap">
@@ -1463,13 +1405,17 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
       if(armed) return; armed=true;
       v.preload="metadata"; v.src=AD_FILM.loop || src;
     };
-    const fill=document.getElementById("seekFill"), lab=document.getElementById("timeCode");
-    const fmt=t=>{ if(!isFinite(t)) return "00:00"; const m=Math.floor(t/60), s=Math.floor(t%60); return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); };
-    const sync=()=>{ const d=v.duration||0; if(fill) fill.style.transform=`scaleX(${d?Math.min(1,v.currentTime/d):0})`; if(lab) lab.textContent=fmt(v.currentTime)+" / "+fmt(d); };
-    v.addEventListener("timeupdate", sync);
+    const bar=document.getElementById("osLoad");
+    const runBar=()=>{
+      if(!bar) return;
+      if(reduce){ bar.style.transform="scaleX(1)"; return; }
+      const t0=performance.now();
+      const step=now=>{ const p=Math.min(1,(now-t0)/2400); bar.style.transform=`scaleX(${p})`; if(p<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
     const restart=()=>{
       arm();
-      const kick=()=>{ try{ v.currentTime=0; }catch(err){} sync(); go(); };
+      const kick=()=>{ try{ v.currentTime=0; }catch(err){} if(bar) bar.style.transform="scaleX(0)"; go(); runBar(); };
       if(v.readyState>=2) kick();
       else v.addEventListener("loadeddata", kick, {once:true});
     };
@@ -1482,14 +1428,15 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
   else { $("#watchBtn").hidden = true; }
   const lb=$("#lb"), lv=$("#lbVideo");
   $("#watchBtn").onclick = ()=>{ if(!src) return; $("#lbImg").hidden=true; $("#lbPrev").hidden=$("#lbNext").hidden=true; $("#lbCap").hidden=true; lv.hidden=false; lv.src=src; lv.muted=false; lb.showModal(); lv.play().catch(()=>{}); };
-  if(!hasGsap) return;
+  if(!hasGsap){ fr.style.clipPath="inset(6% 4% round 28px)"; return; }
   gsap.registerPlugin(ScrollTrigger);
-  gsap.set(".pcloud",{opacity:1});
-  gsap.set("#player",{opacity:0,scale:.86,transformOrigin:"center center"});
-  const clouds=gsap.utils.toArray(".pcloud");
-  gsap.timeline({scrollTrigger:{trigger:"#film",start:"top bottom",end:"top 20%",scrub:.6}})
-    .to(clouds,{x:(i,el)=>el.dataset.x||0,y:(i,el)=>el.dataset.y||0,opacity:.15,ease:"none"},0)
-    .to("#player",{opacity:1,scale:1,ease:"none"},0.15);
+  if(document.getElementById("osLoad")) document.getElementById("osLoad").style.transformOrigin="left center";
+  gsap.to("#osChrome,.px-arrow",{opacity:0,ease:"none",scrollTrigger:{trigger:"#film",start:"top top",end:"28% top",scrub:true}});
+  const tl = gsap.timeline({scrollTrigger:{trigger:"#film",start:"top top",end:"bottom bottom",scrub:.6,invalidateOnRefresh:true}});
+  tl.fromTo(fr,{clipPath:()=>innerWidth<1000?"inset(10% 10% round 20px)":"inset(22% 24% round 36px)"},{clipPath:"inset(0% 0% round 0px)",ease:"power2.inOut",duration:1},0)
+    .fromTo("#fwL",{xPercent:0,opacity:1},{xPercent:-120,opacity:0,duration:.6},0)
+    .fromTo("#fwR",{xPercent:0,opacity:1},{xPercent:120,opacity:0,duration:.6},0)
+    .from(".film-title",{opacity:0,y:30,duration:.25},.75);
 })();
 
 /* ---------- hero intro ---------- */
@@ -1499,20 +1446,15 @@ if(hasGsap){
   gsap.set(".hl",{"--s":0});
   // never leave the headline hidden: start on fonts ready, or after 900ms, whichever comes first
   const heroReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r=>setTimeout(r,900))]);
-  setTimeout(()=>{ const ln=document.querySelector("#h1 .ln"); if((words[0]&&+getComputedStyle(words[0]).opacity<.5)||(ln&&+getComputedStyle(ln).opacity<.5)){ gsap.set("#h1 .ln,#h1 .w,.hero-foot,.prop,.doodle,.wall .g",{clearProps:"opacity,transform"}); gsap.set(".hl",{"--s":1}); } },3500);
+  setTimeout(()=>{ if(+getComputedStyle(words[0]||document.body).opacity<.5){ gsap.set(words,{clearProps:"all"}); gsap.set(".hl",{"--s":1}); } },3500);
   let heroRan=false;
   heroReady.then(()=>{ if(heroRan) return; heroRan=true;
-    gsap.set("#h1 .ln",{opacity:0,y:28});
-    gsap.set(".hero-foot,.prop,.doodle",{opacity:0,y:24});
-    gsap.set(".wall .g",{opacity:0,y:36});
     gsap.timeline({delay:.1})
-      .to(words,{fontStretch:"112%",fontWeight:800,opacity:1,duration:.6,ease:"power2.out",stagger:.02},0)
-      .to("#h1 .ln",{opacity:1,y:0,duration:.7,ease:"power3.out",stagger:.14},0)
-      .to(".hl",{"--s":1,duration:.6,ease:"expo.inOut"},.5)
-      .to(".hero-foot",{opacity:1,y:0,duration:.6,ease:"power3.out"},.7)
-      .to(".wall .g",{opacity:1,y:0,duration:.55,ease:"power2.out",stagger:.035},.85)
-      .to(".prop,.doodle",{opacity:1,y:0,duration:.6,ease:"power3.out",stagger:.06},.4)
-      .from(".strip",{yPercent:100,duration:.8,ease:"expo.out"},.9);
+      .to(words,{fontStretch:"112%",fontWeight:800,opacity:1,y:0,duration:1.2,ease:"expo.out",stagger:.05})
+      .to(".hl",{"--s":1,duration:.8,ease:"expo.inOut"},"-=.7")
+      .from(".hero-foot",{opacity:0,y:16,duration:.8,ease:"power3.out"},"-=.8")
+      .from(".wall",{opacity:0,y:60,duration:1.2,ease:"expo.out"},"-=1")
+      .from(".strip",{yPercent:100,duration:.9,ease:"expo.out"},"-=.9");
     // wall drifts slower than the page as you leave the hero
     gsap.to(".wall",{yPercent:-12,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
   });

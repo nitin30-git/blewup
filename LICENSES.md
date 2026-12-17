@@ -44,31 +44,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 The footer sky, the extruded wordmark, the window chrome, the cursor arrows, and the white chalk doodles in the hero are original code shapes. They are not copied from a game or a trademark.
 
-## Photographed cut-outs
-
-The files in `media/photos/` are crops of photographs from [Pexels](https://www.pexels.com/license/). The Pexels licence allows commercial use and modification, and does not require attribution. Backgrounds were removed in this repo and the results were saved as WebP.
-
-| File | Source | Licence |
-| --- | --- | --- |
-| media/photos/headphones.webp | https://www.pexels.com/photo/a-calculator-on-the-top-of-a-notebook-8003585/ | Pexels licence |
-| media/photos/pens.webp | https://www.pexels.com/photo/a-calculator-on-the-top-of-a-notebook-8003585/ | Pexels licence |
-| media/photos/calc.webp | https://www.pexels.com/photo/a-calculator-on-the-top-of-a-notebook-8003585/ | Pexels licence |
-| media/photos/glasses.webp | https://www.pexels.com/photo/a-flatlay-of-a-cup-of-coffee-and-writing-materials-7657977/ | Pexels licence |
-| media/photos/coffee.webp | https://www.pexels.com/photo/a-flatlay-of-a-cup-of-coffee-and-writing-materials-7657977/ | Pexels licence |
-| media/photos/pencil.webp | https://www.pexels.com/photo/a-flatlay-of-a-cup-of-coffee-and-writing-materials-7657977/ | Pexels licence |
-| media/photos/lens.webp | https://www.pexels.com/photo/top-view-of-lens-wristwatch-coffee-and-laptop-11936790/ | Pexels licence |
-| media/photos/mug.webp | https://www.pexels.com/photo/top-view-of-lens-wristwatch-coffee-and-laptop-11936790/ | Pexels licence |
-| media/photos/camera.webp | https://www.pexels.com/photo/a-camera-on-white-surface-11484700/ | Pexels licence |
-| media/photos/mic.webp | https://www.pexels.com/photo/black-and-white-microphone-on-white-surface-13044705/ | Pexels licence |
-| media/photos/mouse.webp | https://www.pexels.com/photo/white-apple-keyboard-and-magic-mouse-4006158/ | Pexels licence |
-| media/photos/plant.webp | https://www.pexels.com/photo/white-apple-keyboard-and-magic-mouse-4006158/ | Pexels licence |
-| media/photos/latte.webp | https://www.pexels.com/photo/a-photograph-of-a-phone-and-writing-materials-7657738/ | Pexels licence |
-| media/photos/speckle.webp | https://www.pexels.com/photo/a-photograph-of-a-phone-and-writing-materials-7657738/ | Pexels licence |
-| media/photos/kraft.webp | https://www.pexels.com/photo/a-photograph-of-a-phone-and-writing-materials-7657738/ | Pexels licence |
-
-`media/set.png` is an original pixel illustration drawn for this site. It is not copied from another artwork.
-
-## Earlier flat-lay renders
+## Hero flat-lay cut-outs
 
 The photographic-style props in `media/props/` are realistic renders from [Mint](https://mint.gg), each dedicated to the public domain under CC0 1.0 Universal. Commercial use is allowed, attribution is not required, and the files were recompressed to WebP. No brand logos were kept on the gear. Source pages:
 
