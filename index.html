@@ -135,7 +135,7 @@ body:not(.draft) .todo{display:none}
 .eyebrow .live{width:8px;height:8px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 0 rgba(124,255,178,.6);animation:live 2s infinite}
 @keyframes live{70%{box-shadow:0 0 0 10px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
 .hero h1{font-size:min(6.9vw,10vh,124px)}
-@media (min-width:1001px) and (max-height:800px){.hero-foot .lede{display:none}.hero-main{padding-top:88px}.eyebrow{margin-bottom:14px}}
+@media (min-width:1001px) and (max-height:760px){.hero-main{padding-top:84px;padding-bottom:8px}.hero h1.collage{font-size:clamp(46px,5.4vw,68px)}.hero-foot{margin-top:16px}}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 .w{display:inline-block}
 .hero h1 .hl{position:relative;display:inline-block;padding:0 .12em;margin:0 -.04em}
@@ -591,7 +591,14 @@ main > section:not(:last-child)::after{
 }
 /* collage label blocks */
 .collage{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.04em .02em;line-height:.92}
-.hero h1.collage{font-size:min(4.2vw,6vh,64px);max-width:15em}
+.hero h1.collage{font-size:clamp(52px,6.2vw,86px);max-width:100%}
+.hero-copy{min-width:0;max-width:100%}
+.lay{position:absolute;inset:0;z-index:1;pointer-events:none}
+.prop,.doodle{position:absolute;pointer-events:none;transform:translate3d(0,var(--py,0),0) rotate(var(--r,0deg));filter:drop-shadow(0 12px 10px rgba(0,12,40,.38))}
+.prop{width:var(--w,140px);height:auto}
+.doodle{width:var(--w,72px);height:auto;opacity:.8;filter:none}
+.hero-main{z-index:2}
+.strip{position:relative;z-index:2}
 .hero h1.collage .ln{display:inline-block;white-space:nowrap;margin:0 .04em .06em 0}
 .h2.collage,.rocket.collage,.c-big.collage{font-size:clamp(32px,3.8vw,56px);line-height:.95;max-width:none}
 .car h2.collage{max-width:none;font-size:clamp(30px,3.6vw,52px)}
@@ -620,7 +627,8 @@ main > section:not(:last-child)::after{
 @media (max-width:1000px){
   .px{width:32px;height:32px}
   .px.m-hide{display:none}
-  .hero h1.collage{font-size:clamp(30px,8.4vw,44px)}
+  .hero h1.collage{font-size:clamp(30px,8.2vw,42px)}
+  .lay{display:none}
   .h2.collage,.rocket.collage,.c-big.collage,.car h2.collage{font-size:clamp(28px,7.4vw,40px)}
 }
 
@@ -762,9 +770,25 @@ html.booming{overflow:hidden}
 
 <!-- 1. HEADER + HERO -->
 <section class="hero" id="hero" aria-label="BlewUP">
-  <span class="px m-hide" style="--i:url(icons/pixel/sparkles.svg);--c:#FFC6A6;left:20px;top:92px;--r:-8deg" data-p="0.02" aria-hidden="true"></span>
-  <span class="px" style="--i:url(icons/pixel/star.svg);--c:#F4ECDD;left:28px;bottom:108px;--r:8deg" data-p="-0.02" aria-hidden="true"></span>
+  <span class="px m-hide" style="--i:url(icons/pixel/sparkles.svg);--c:#FFC6A6;left:18px;top:86px;--r:-8deg" data-p="0.02" aria-hidden="true"></span>
+  <span class="px m-hide" style="--i:url(icons/pixel/sticker.svg);--c:#FFC4E6;left:168px;top:150px;--r:10deg" data-p="-0.02" aria-hidden="true"></span>
   <canvas id="pix" aria-hidden="true"></canvas>
+  <div class="lay" aria-hidden="true">
+    <img class="prop" src="media/props/notes.webp" alt="" style="left:-28px;top:92px;--w:96px;--r:-10deg" data-p="0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/marker.webp" alt="" style="left:92px;top:90px;--w:70px;--r:32deg" data-p="0.02" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/laptop.webp" alt="" style="left:188px;top:80px;--w:84px;--r:-8deg" data-p="0.03" loading="lazy" decoding="async">
+    <svg class="doodle" style="left:360px;top:92px;--w:52px;--r:6deg" data-p="0.05" viewBox="0 0 64 48" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28 L32 6 L28 42 Z"/><path d="M32 6 L60 24 L28 42"/><path d="M18 30 L28 42"/></svg>
+    <svg class="doodle" style="left:150px;top:168px;--w:28px;--r:-12deg" data-p="-0.02" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 4 L22 16 L34 18 L22 20 L20 34 L18 20 L6 18 L18 16 Z"/></svg>
+    <img class="prop" src="media/props/headphones.webp" alt="" style="left:-56px;bottom:4px;--w:108px;--r:-16deg" data-p="-0.03" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/mic.webp" alt="" style="left:78px;bottom:52px;--w:58px;--r:8deg" data-p="0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/clapper.webp" alt="" style="left:38%;bottom:72px;--w:128px;--r:-6deg" data-p="0.02" loading="lazy" decoding="async">
+    <svg class="doodle" style="left:58%;bottom:36px;--w:64px;--r:-8deg" data-p="0.03" viewBox="0 0 80 36" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H62"/><path d="M50 8 L68 20 L50 32"/></svg>
+    <svg class="doodle" style="left:16px;bottom:150px;--w:36px;--r:12deg" data-p="-0.02" viewBox="0 0 40 56" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M20 6 a10 10 0 0 1 0 20 c-8 2-12 8-12 14 h24 c0-6-4-12-12-14 a10 10 0 0 1 0-20"/><path d="M16 44 h8 M18 48 h4"/><path d="M8 10 L4 6 M32 10 L36 6 M20 2 V6"/></svg>
+    <img class="prop" src="media/props/tripod.webp" alt="" style="right:-96px;top:18%;--w:150px;--r:4deg" data-p="-0.04" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/ring.webp" alt="" style="right:-118px;top:50%;--w:170px;--r:-6deg" data-p="0.03" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/phone.webp" alt="" style="right:-18px;top:46%;--w:48px;--r:18deg" data-p="0.05" loading="lazy" decoding="async">
+    <img class="prop" src="media/props/camera.webp" alt="" style="right:-70px;bottom:64px;--w:140px;--r:14deg" data-p="-0.02" loading="lazy" decoding="async">
+  </div>
   <div class="wrap hero-main">
     <div class="hero-copy">
       <h1 class="display collage" id="h1" aria-label="Quiet brands get scrolled past. Let's blow yours up.">
@@ -1545,7 +1569,7 @@ if(hasGsap){
     paint(0); if(!reduce) requestAnimationFrame(tick);
   }
   if(reduce) return;
-  const els=[...document.querySelectorAll(".px")];
+  const els=[...document.querySelectorAll(".px,.prop,.doodle")];
   if(!els.length) return;
   let ticking=false;
   const apply=()=>{ const y=scrollY; for(const el of els) el.style.setProperty("--py",(y*(+el.dataset.p||0)).toFixed(1)+"px"); ticking=false; };

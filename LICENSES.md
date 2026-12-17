@@ -42,4 +42,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | icons/pixel/flag.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/flag.svg | MIT |
 | icons/pixel/user.svg | https://github.com/halfmage/pixelarticons/blob/master/svg/user.svg | MIT |
 
-The footer sky, the extruded wordmark, the window chrome, and the cursor arrows are original code shapes in the BlewUP palette. They are not copied from a game or a trademark.
+The footer sky, the extruded wordmark, the window chrome, the cursor arrows, and the white chalk doodles in the hero are original code shapes. They are not copied from a game or a trademark.
+
+## Hero flat-lay cut-outs
+
+The photographic-style props in `media/props/` are realistic renders from [Mint](https://mint.gg), each dedicated to the public domain under CC0 1.0 Universal. Commercial use is allowed, attribution is not required, and the files were recompressed to WebP. No brand logos were kept on the gear. Source pages:
+
+| File | Source | Licence |
+| --- | --- | --- |
+| media/props/camera.webp | https://mint.gg/free-3d-models/dslr-camera | CC0 1.0 |
+| media/props/laptop.webp | https://mint.gg/free-3d-models/open-laptop-computer | CC0 1.0 |
+| media/props/headphones.webp | https://mint.gg/free-3d-models/over-ear-headphones | CC0 1.0 |
+| media/props/mic.webp | https://mint.gg/free-3d-models/studio-condenser-microphone | CC0 1.0 |
+| media/props/marker.webp | https://mint.gg/free-3d-models/yellow-highlighter-marker | CC0 1.0 |
+| media/props/phone.webp | https://mint.gg/free-3d-models/modern-smartphone | CC0 1.0 |
+| media/props/tripod.webp | https://mint.gg/free-3d-models/camera-tripod | CC0 1.0 |
+| media/props/ring.webp | https://mint.gg/free-3d-models/led-ring-light | CC0 1.0 |
+| media/props/clapper.webp | https://mint.gg/free-3d-models/film-clapperboard | CC0 1.0 |
+| media/props/notes.webp | https://mint.gg/free-3d-models/sticky-note-pad | CC0 1.0 |
